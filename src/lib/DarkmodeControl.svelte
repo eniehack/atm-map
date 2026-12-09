@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { CustomControl } from 'svelte-maplibre-gl';
 	import { isDarkMode } from './store';
-	import moon from '$lib/assets/icon-moon.svg';
-	import sun from '$lib/assets/icon-sun.svg';
+	import moon from '#lib/assets/icon-moon.svg';
+	import sun from '#lib/assets/icon-sun.svg';
 
 	isDarkMode.subscribe((mode) => {
 		if (mode) {

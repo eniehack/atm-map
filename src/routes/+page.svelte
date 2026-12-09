@@ -13,7 +13,7 @@
 	} from 'svelte-maplibre-gl';
 	import type GeoJSON from '@types/geojson';
 	import maplibregl from 'maplibre-gl';
-	import { base } from '$app/paths';
+	import { resolve } from '$app/paths';
 	import Fuse from 'fuse.js';
 	import type { FuseResult } from 'fuse.js';
 	import { distance } from '@turf/distance';
@@ -23,8 +23,8 @@
 	import { debounce } from 'es-toolkit';
 	import { Protocol } from 'pmtiles';
 	import openingHours from 'opening_hours';
-	import DarkmodeControl from '$lib/DarkmodeControl.svelte';
-	import { mapStyle, isDarkMode } from '$lib/store';
+	import DarkmodeControl from '#lib/DarkmodeControl.svelte';
+	import { mapStyle, isDarkMode } from '#lib/store.ts';
 
 	let protocol = new Protocol();
 	maplibregl.addProtocol('pmtiles', protocol.tile);
@@ -97,7 +97,7 @@
 	let isTextFieldFocused = $state(false);
 
 	const fetchAtmData = async () => {
-		const resp = await fetch(`${base}/atm.json`);
+		const resp = await fetch(resolve(`atm.json`));
 		const json = (await resp.json()) as MyGeoJSON;
 		atm = json;
 		const index = [] as Index[];
@@ -113,7 +113,7 @@
 		atmIndex = new Fuse(index, { keys: ['brand', 'name'] });
 	};
 	const fetchBankData = async () => {
-		const resp = await fetch(`${base}/bank.json`);
+		const resp = await fetch(resolve(`bank.json`));
 		const json = (await resp.json()) as MyGeoJSON;
 		bank = json;
 		const index = [] as Index[];
@@ -130,7 +130,7 @@
 	};
 
 	const fetchConvenienceData = async () => {
-		const resp = await fetch(`${base}/convenience.json`);
+		const resp = await fetch(resolve(`convenience.json`));
 		const json = (await resp.json()) as MyGeoJSON;
 		convenience = json;
 		const index = [] as Index[];
@@ -290,10 +290,10 @@
 	$effect(() => {
 		Promise.all([fetchAtmData(), fetchConvenienceData(), fetchBankData()]).then(() => {
 			handleQuery('');
-			map?.loadImage(`${base}/icon-atm.png`).then((img) => {
+			map?.loadImage(resolve(`icon-atm.png`)).then((img) => {
 				map?.addImage('icon-atm', img.data, { sdf: true });
 			});
-			map?.loadImage(`${base}/icon-convenience.png`).then((img) => {
+			map?.loadImage(resolve(`icon-convenience.png`)).then((img) => {
 				map?.addImage('icon-convenience', img.data, { sdf: true });
 			});
 		});
@@ -432,7 +432,7 @@
 	<title>{title}</title>
 	<meta name="og:title" content={title} />
 	<meta name="og:type" content="website" />
-	<meta name="og:url" content={base} />
+	<meta name="og:url" content={resolve('')} />
 	<meta name="og:locale" content="ja-JP" />
 	<meta name="og:description" content="身近にあるATMの場所を一覧できるサイト" />
 	<meta name="twitter:title" content={title} />
