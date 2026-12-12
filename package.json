@@ -15,6 +15,7 @@
 		"test:e2e": "playwright test"
 	},
 	"devDependencies": {
+	    "@svelte-maplibre-gl/pmtiles": "^2.0.2",
 		"@sveltejs/adapter-cloudflare": "^8.0.0",
 		"@sveltejs/kit": "^3.0.0",
 		"@sveltejs/vite-plugin-svelte": "^7.0.0",

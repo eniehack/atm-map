@@ -1,4 +1,5 @@
 <script lang="ts">
+	import 'svelte-maplibre-gl/vite';
 	import {
 		MapLibre,
 		NavigationControl,
@@ -12,7 +13,12 @@
 		LineLayer
 	} from 'svelte-maplibre-gl';
 	import type GeoJSON from '@types/geojson';
-	import maplibregl from 'maplibre-gl';
+	import { PMTilesProtocol } from '@svelte-maplibre-gl/pmtiles';
+	import {
+		Map as MapLibreMap,
+		type SymbolLayerSpecification,
+		type MapLayerMouseEvent
+	} from 'maplibre-gl';
 	import { resolve } from '$app/paths';
 	import Fuse from 'fuse.js';
 	import type { FuseResult } from 'fuse.js';
@@ -25,9 +31,6 @@
 	import openingHours from 'opening_hours';
 	import DarkmodeControl from '#lib/DarkmodeControl.svelte';
 	import { mapStyle, isDarkMode } from '#lib/store.ts';
-
-	let protocol = new Protocol();
-	maplibregl.addProtocol('pmtiles', protocol.tile);
 
 	type PopupArgument = {
 		lng: number;
@@ -327,7 +330,7 @@
 	];
 	let thresholdDistance = $state<number>(0.1);
 
-	let map = $state<maplibregl.Map | undefined>(undefined);
+	let map = $state<MapLibreMap | undefined>(undefined);
 
 	let circleFromUserPosition = $derived.by(() => {
 		if (typeof userLocation === 'undefined') return undefined;
@@ -392,22 +395,22 @@
 		};
 	};
 	const iconLayerCommonProperty = {
-		paint: {} as maplibregl.SymbolLayerSpecification['paint'],
+		paint: {} as SymbolLayerSpecification['paint'],
 		layout: {
 			'icon-size': 0.6,
 			'icon-allow-overlap': true
-		} as maplibregl.SymbolLayerSpecification['layout']
+		} as SymbolLayerSpecification['layout']
 	};
 	const labelLayerCommonProperty = {
 		layout: {
 			'text-font': ['Noto Sans Bold'],
 			'text-field': ['format', ['coalesce', ['get', 'brand'], ['get', 'name']]],
 			'text-offset': [0, 1]
-		} as maplibregl.SymbolLayerSpecification['layout'],
+		} as SymbolLayerSpecification['layout'],
 		paint: {
 			'text-halo-width': 2,
 			'text-halo-color': 'white'
-		} as maplibregl.SymbolLayerSpecification['paint']
+		} as SymbolLayerSpecification['paint']
 	};
 	const circleLayerCommonProperty = {
 		paint: {
@@ -415,7 +418,7 @@
 			'circle-radius': 15
 		}
 	};
-	const circleLayerOnClick = (e: maplibregl.MapLayerMouseEvent) => {
+	const circleLayerOnClick = (e: MapLayerMouseEvent) => {
 		if (typeof e.features === 'undefined') return;
 		popup = createPopup(
 			{ lng: e.lngLat.lng, lat: e.lngLat.lat },
@@ -442,6 +445,7 @@
 </svelte:head>
 
 <div class="fixed bottom-0 top-14">
+	<PMTilesProtocol />
 	<MapLibre
 		bind:map
 		class="h-full w-screen"

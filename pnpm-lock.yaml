@@ -8,6 +8,9 @@ importers:
 
   .:
     devDependencies:
+      '@svelte-maplibre-gl/pmtiles':
+        specifier: ^2.0.2
+        version: 2.0.2(maplibre-gl@6.18.0)(pmtiles@4.5.0)(svelte-maplibre-gl@2.3.0(maplibre-gl@6.18.0)(svelte@5.60.2(@typescript-eslint/types@8.75.0)))(svelte@5.60.2(@typescript-eslint/types@8.75.0))
       '@sveltejs/adapter-cloudflare':
         specifier: ^8.0.0
         version: 8.0.4(@sveltejs/kit@3.5.2(@sveltejs/vite-plugin-svelte@7.3.3(svelte@5.60.2(@typescript-eslint/types@8.75.0))(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)))(svelte@5.60.2(@typescript-eslint/types@8.75.0))(typescript@6.0.3)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)))(@types/node@26.6.12)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0))(workerd@1.20261208.1)(wrangler@4.173.1(@types/node@26.6.12))
@@ -57,8 +60,8 @@ importers:
         specifier: ^17.6.0
         version: 17.15.0
       maplibre-gl:
-        specifier: ^6.21.0
-        version: 6.22.0
+        specifier: ~6.18.0
+        version: 6.18.0
       opening_hours:
         specifier: ^3.11.0
         version: 3.16.0(typescript@6.0.3)
@@ -79,7 +82,7 @@ importers:
         version: 4.7.9(picomatch@4.0.7)(svelte@5.60.2(@typescript-eslint/types@8.75.0))(typescript@6.0.3)
       svelte-maplibre-gl:
         specifier: ^2.3.0
-        version: 2.3.0(maplibre-gl@6.22.0)(svelte@5.60.2(@typescript-eslint/types@8.75.0))
+        version: 2.3.0(maplibre-gl@6.18.0)(svelte@5.60.2(@typescript-eslint/types@8.75.0))
       tailwindcss:
         specifier: ^4.1.18
         version: 4.3.5
@@ -617,11 +620,11 @@ packages:
   '@mapbox/vector-tile@3.0.0':
     resolution: {integrity: sha512-Qf10S1uIHMk20ri/IVBnpS+esUEkVaR5Hftmz88jTInrpmWgPGJfPe3LVjjlE77trLx8tH6qjTG7uWH9hIq/0Q==}
 
-  '@maplibre/geojson-vt@7.0.1':
-    resolution: {integrity: sha512-xq3+TiG4hZtx9lHjq/oZginEBtJLJTJqRVmEIhPDSznlkl231z/p4foorEqASpD233EHO9+GVnnu6GNA4Pl+YQ==}
+  '@maplibre/geojson-vt@6.3.3':
+    resolution: {integrity: sha512-sfftN4326foT7uex0aN0jqr+vq/lfgeTfASOd+kvdUd0uMMIgXZDPdntCazKFKKcxPH002NPCy4j396peanWCg==}
 
-  '@maplibre/maplibre-gl-style-spec@27.2.0':
-    resolution: {integrity: sha512-TSBYnB2VuT2NLZ9OUYwBPt8y4msL4eO2ZKfa/+Fs9xGUOUBVfwmUH+lBAHUwAV1Xtx6GBk99C6RtP9owuhyPrg==}
+  '@maplibre/maplibre-gl-style-spec@26.11.0':
+    resolution: {integrity: sha512-MQMBqOkmVm7fLLun2l/bwOv9bURkvyEVISo/OYleb9/nsnfjQ6gs29isysARt5FK/k9RFM4SmH4eMTUQGlv0Pw==}
     hasBin: true
 
   '@maplibre/mlt@1.4.0':
@@ -758,6 +761,14 @@ packages:
 
   '@standard-schema/spec@1.1.0':
     resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
+
+  '@svelte-maplibre-gl/pmtiles@2.0.2':
+    resolution: {integrity: sha512-IwyKin5usUyVpEt//Zrq+WHJ8Li6gtQU08u1SoyDAWDIeEq3rsaVdUrimWjxEwV78CADlAi/XeUeZqiV0E94Iw==}
+    peerDependencies:
+      maplibre-gl: '>=6.0.0-0 <6.19.0 || ^5.19.0'
+      pmtiles: ^4.0.0
+      svelte: '>=5.0.0'
+      svelte-maplibre-gl: ^2.3.0
 
   '@sveltejs/acorn-typescript@1.0.13':
     resolution: {integrity: sha512-wgKggnhZVL9Bfx1OaKKTrYY9BFRk6C8UAkQNUcIv1+llzYrIqy+RZm5HPKzn0NpEBvTVhTqB4kQyllZywsRBRQ==}
@@ -1545,8 +1556,8 @@ packages:
   magic-string@1.4.5:
     resolution: {integrity: sha512-oLLC2+YvQUfAa+vxoufE/yc1icb87M9iXIRqAoR/2EhE/8cb3SF/+Gi0c2By1B+5Vz2e2vQtUvHiu1+63Znh+w==}
 
-  maplibre-gl@6.22.0:
-    resolution: {integrity: sha512-lJvy2ribYNUFdCkhbQd2O4vxIFXMidCwvmGb9t8YVoghX9OEjjr4aerE55heC0QbjkQ7Ajby2U7zjBj4jcxCNg==}
+  maplibre-gl@6.18.0:
+    resolution: {integrity: sha512-8ucT+RhJtEZGFvWGPioVQwvOPMAIuUehEgxl2dELw9aJmX4SpUi+OCHHAD33B9EuohNC7kC/gccJacUgTMQfQQ==}
     engines: {node: '>=16.14.0', npm: '>=8.1.0'}
 
   math-intrinsics@1.1.0:
@@ -2012,24 +2023,6 @@ packages:
   zod@4.6.6:
     resolution: {integrity: sha512-4UmzQUF5fxvfcYHlbjBmejU+w+hbDnWFx4aS8kBx7nPBHcO2SqPbpAG8snbdg+Xse4pRefR98hgjFgIMCI/UhA==}
 
-  zustand@5.1.0:
-    resolution: {integrity: sha512-ciJZlP48M1PTQbVQq81CGVFxHTLpZNrFjKqwjtCU34AWuXTZT/jrF3p9+fI84Cf1eSCMLapxqBy/SNTfwOBuqA==}
-    engines: {node: '>=12.20.0'}
-    peerDependencies:
-      '@types/react': '>=18.0.0'
-      immer: '>=9.0.6'
-      react: '>=18.0.0'
-      use-sync-external-store: '>=1.2.0'
-    peerDependenciesMeta:
-      '@types/react':
-        optional: true
-      immer:
-        optional: true
-      react:
-        optional: true
-      use-sync-external-store:
-        optional: true
-
 snapshots:
 
   '@cacheable/memory@2.2.0':
@@ -2393,11 +2386,11 @@ snapshots:
       '@types/geojson': 7946.0.16
       pbf: 5.2.1
 
-  '@maplibre/geojson-vt@7.0.1':
+  '@maplibre/geojson-vt@6.3.3':
     dependencies:
       kdbush: 4.1.0
 
-  '@maplibre/maplibre-gl-style-spec@27.2.0':
+  '@maplibre/maplibre-gl-style-spec@26.11.0':
     dependencies:
       '@mapbox/jsonlint-lines-primitives': 2.0.3
       '@mapbox/unitbezier': 1.0.0
@@ -2489,6 +2482,13 @@ snapshots:
   '@speed-highlight/core@1.2.24': {}
 
   '@standard-schema/spec@1.1.0': {}
+
+  '@svelte-maplibre-gl/pmtiles@2.0.2(maplibre-gl@6.18.0)(pmtiles@4.5.0)(svelte-maplibre-gl@2.3.0(maplibre-gl@6.18.0)(svelte@5.60.2(@typescript-eslint/types@8.75.0)))(svelte@5.60.2(@typescript-eslint/types@8.75.0))':
+    dependencies:
+      maplibre-gl: 6.18.0
+      pmtiles: 4.5.0
+      svelte: 5.60.2(@typescript-eslint/types@8.75.0)
+      svelte-maplibre-gl: 2.3.0(maplibre-gl@6.18.0)(svelte@5.60.2(@typescript-eslint/types@8.75.0))
 
   '@sveltejs/acorn-typescript@1.0.13(acorn@8.19.0)':
     dependencies:
@@ -3312,14 +3312,14 @@ snapshots:
     dependencies:
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  maplibre-gl@6.22.0:
+  maplibre-gl@6.18.0:
     dependencies:
       '@mapbox/point-geometry': 1.1.0
       '@mapbox/tiny-sdf': 2.3.0
       '@mapbox/unitbezier': 1.0.0
       '@mapbox/vector-tile': 3.0.0
-      '@maplibre/geojson-vt': 7.0.1
-      '@maplibre/maplibre-gl-style-spec': 27.2.0
+      '@maplibre/geojson-vt': 6.3.3
+      '@maplibre/maplibre-gl-style-spec': 26.11.0
       '@maplibre/mlt': 1.4.0
       '@maplibre/vt-pbf': 4.3.3
       '@types/geojson': 7946.0.16
@@ -3332,12 +3332,6 @@ snapshots:
       potpack: 2.1.0
       quickselect: 3.0.0
       tinyqueue: 3.0.0
-      zustand: 5.1.0
-    transitivePeerDependencies:
-      - '@types/react'
-      - immer
-      - react
-      - use-sync-external-store
 
   math-intrinsics@1.1.0: {}
 
@@ -3609,9 +3603,9 @@ snapshots:
     optionalDependencies:
       svelte: 5.60.2(@typescript-eslint/types@8.75.0)
 
-  svelte-maplibre-gl@2.3.0(maplibre-gl@6.22.0)(svelte@5.60.2(@typescript-eslint/types@8.75.0)):
+  svelte-maplibre-gl@2.3.0(maplibre-gl@6.18.0)(svelte@5.60.2(@typescript-eslint/types@8.75.0)):
     dependencies:
-      maplibre-gl: 6.22.0
+      maplibre-gl: 6.18.0
       svelte: 5.60.2(@typescript-eslint/types@8.75.0)
 
   svelte@5.60.2(@typescript-eslint/types@8.75.0):
@@ -3788,5 +3782,3 @@ snapshots:
   zimmerframe@1.1.5: {}
 
   zod@4.6.6: {}
-
-  zustand@5.1.0: {}
